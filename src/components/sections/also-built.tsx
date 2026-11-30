@@ -7,10 +7,10 @@ import { GitHubIcon } from "@/components/icons";
 
 export function AlsoBuilt() {
   return (
-    <div className="mt-14">
-        <h3 id="also-built-heading" className="text-lg font-semibold tracking-tight">
-          Also built
-        </h3>
+    <div className="mt-10">
+        <h4 id="also-built-heading" className="text-base font-semibold tracking-tight">
+          More web &amp; mobile projects
+        </h4>
         <ul className="mt-4 divide-y rounded-xl border">
           {alsoBuilt.map((item) => (
             <li key={item.title} className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:gap-4">

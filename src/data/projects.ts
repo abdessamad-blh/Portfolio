@@ -1,4 +1,23 @@
-import type { Project } from "./types";
+import type { Project, ProjectGroup } from "./types";
+
+/** Project groups, shown in this order. Projects appear in their group in list order. */
+export const projectGroups: ProjectGroup[] = [
+  {
+    id: "web",
+    title: "Full-stack & web",
+    description: "Production web platforms, from database to deployment.",
+  },
+  {
+    id: "ai",
+    title: "AI & automation",
+    description: "AI agents and workflows running on real data.",
+  },
+  {
+    id: "data",
+    title: "Data engineering",
+    description: "Pipelines and analytics on real-world datasets.",
+  },
+];
 
 /**
  * Featured projects, shown in this order.
@@ -8,6 +27,7 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     slug: "electrosky",
+    category: "web",
     title: "electrosky.ma",
     summary:
       "Click-and-collect e-commerce platform for an electronics store in Rabat, with a full back office.",
@@ -29,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-shopping-assistant",
+    category: "ai",
     title: "AI shopping assistant",
     summary: "AI agent on electrosky.ma that answers customers from the real product catalog.",
     role: "Designed, built and deployed it alone.",
@@ -49,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: "olist-lakehouse",
+    category: "data",
     title: "Olist Lakehouse (Databricks)",
     summary: "End-to-end medallion lakehouse on ~100,000 real e-commerce orders from the Olist dataset.",
     role: "Built the full pipeline alone as a data engineering project.",
@@ -65,6 +87,7 @@ export const projects: Project[] = [
   },
   {
     slug: "n8n-automation",
+    category: "ai",
     title: "n8n automation pipeline",
     summary:
       "Self-hosted Telegram bot that turns an audio file into ready-to-use subtitle files, with no manual steps.",
@@ -83,6 +106,7 @@ export const projects: Project[] = [
   },
   {
     slug: "saidiabay",
+    category: "web",
     title: "saidiabay.ma",
     summary: "Real-estate platform for the Saidia beach resort: seasonal rentals and property sales leads.",
     role: "Built about 90% of it alone.",
@@ -98,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "evomarket",
+    category: "web",
     title: "evomarket.ma",
     summary: "Website of EvoMarket, the digital agency where I work, in French, English and Arabic.",
     role: "Built and optimised it: performance, technical SEO and analytics.",

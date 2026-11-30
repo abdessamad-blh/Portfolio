@@ -42,9 +42,19 @@ export type ProjectImage = {
   height: number;
 };
 
+export type ProjectCategory = "web" | "ai" | "data";
+
+export type ProjectGroup = {
+  id: ProjectCategory;
+  title: string;
+  description: string;
+};
+
 export type Project = {
   /** Unique, URL-safe id. */
   slug: string;
+  /** Which group the project is shown in. */
+  category: ProjectCategory;
   title: string;
   summary: string;
   role: string;
