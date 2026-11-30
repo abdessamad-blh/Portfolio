@@ -34,7 +34,7 @@ export const experience: ExperienceItem[] = [
     period: "Jul — Sep 2025",
     location: "Rabat (hybrid)",
     highlights: [
-      "Built a web application as my Master's final-year project.",
+      "Built the centre's showcase website (activities, services and training programmes), wrote the technical documentation and presented the deliverables to the team.",
     ],
   },
   {
@@ -42,7 +42,9 @@ export const experience: ExperienceItem[] = [
     organization: "Ministry of Habous and Islamic Affairs",
     period: "May — Jul 2023",
     location: "Rabat",
-    highlights: [],
+    highlights: [
+      "Built a full-stack, kid-friendly website that presents Islamic lessons as videos, designed to encourage children to learn.",
+    ],
   },
   {
     role: "Developer (internship)",

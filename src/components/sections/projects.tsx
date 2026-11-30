@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 
-import { projectGroups, projects } from "@/data/projects";
+import { projectGroups, projects, projectsIntro } from "@/data/projects";
 import type { Project } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -14,87 +14,111 @@ import { cn } from "@/lib/utils";
 
 function ProjectDetails({ project }: { project: Project }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 pt-4 text-sm">
+      <p className="rounded-lg bg-accent/70 px-3 py-2.5 font-medium text-foreground">
+        <span className="sr-only">Result: </span>
+        {project.result}
+      </p>
       <div>
-        <h4 className="font-medium">My role</h4>
-        <p className="mt-1 text-muted-foreground">{project.role}</p>
+        <h4 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">My role</h4>
+        <p className="mt-1.5 text-foreground/90">{project.role}</p>
       </div>
-      <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} tech stack`}>
-        {project.stack.map((tech) => (
-          <li key={tech}>
-            <Badge>{tech}</Badge>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <h4 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Full stack</h4>
+        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`${project.title} tech stack`}>
+          {project.stack.map((tech) => (
+            <li key={tech}>
+              <Badge>{tech}</Badge>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
 
+const PREVIEW_CHIPS = 3;
+
 function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   const { live, github } = project.links;
+  const preview = project.stack.slice(0, PREVIEW_CHIPS);
+  const more = project.stack.length - preview.length;
   return (
     <Card
       className={cn(
-        "flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md",
+        "group/card flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lg",
         wide && "md:grid md:grid-cols-2"
       )}
     >
-      <Image
-        src={project.image.src}
-        alt={project.image.alt}
-        width={project.image.width}
-        height={project.image.height}
-        sizes={wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"}
-        className={cn(
-          "aspect-[16/10] w-full border-b bg-muted object-cover",
-          wide && "md:row-span-3 md:h-full md:border-r md:border-b-0"
-        )}
-      />
-      <CardHeader className="gap-1.5 pb-4">
-        <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
-        <p className="text-sm text-muted-foreground">{project.summary}</p>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-4 text-sm">
-        <p className="rounded-lg bg-accent/70 px-3 py-2.5 font-medium text-foreground">
-          <span className="sr-only">Result: </span>
-          {project.result}
-        </p>
+      <div className={cn("relative overflow-hidden border-b bg-muted", wide && "md:row-span-3 md:border-r md:border-b-0")}>
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          sizes={wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"}
+          className={cn(
+            "aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover/card:scale-[1.03]",
+            wide && "md:h-full"
+          )}
+        />
+        {live ? (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-emerald-800 shadow-sm backdrop-blur">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
+            Live
+          </span>
+        ) : null}
+      </div>
 
-        {/* Phones: role and stack tucked behind a native toggle to keep cards short. */}
-        <details className="group mt-auto sm:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between rounded-md py-1 font-medium text-foreground [&::-webkit-details-marker]:hidden">
-            Details: role & stack
+      <CardHeader className="gap-2 pb-3">
+        <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground lg:min-h-[4.25rem]">{project.summary}</p>
+      </CardHeader>
+
+      <CardContent className="flex flex-1 flex-col">
+        <ul className="flex flex-wrap content-start gap-1.5 lg:min-h-[3.25rem]" aria-label={`${project.title} main technologies`}>
+          {preview.map((tech) => (
+            <li key={tech}>
+              <Badge variant="outline" className="bg-background font-normal">
+                {tech}
+              </Badge>
+            </li>
+          ))}
+          {more > 0 ? (
+            <li>
+              <Badge variant="outline" className="bg-background font-normal text-muted-foreground">
+                +{more}
+              </Badge>
+            </li>
+          ) : null}
+        </ul>
+
+        <details className="group/details mt-auto pt-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-medium text-primary hover:text-primary/80 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="group-open/details:hidden">See details</span>
+              <span className="hidden group-open/details:inline">Hide details</span>
+              <span className="sr-only">: {project.title}</span>
+            </span>
             <ChevronDown
-              className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
+              className="size-4 transition-transform group-open/details:rotate-180"
               aria-hidden="true"
             />
           </summary>
-          <div className="pt-3">
-            <ProjectDetails project={project} />
-          </div>
-        </details>
-
-        {/* Larger screens: always visible. */}
-        <div className="mt-auto hidden sm:block">
           <ProjectDetails project={project} />
-        </div>
+        </details>
       </CardContent>
+
       {live || github ? (
         <CardFooter className="gap-4 border-t pt-4 text-sm font-medium">
           {live ? (
-            <ExternalLink
-              href={live}
-              className="inline-flex items-center gap-1 text-primary hover:underline"
-            >
+            <ExternalLink href={live} className="inline-flex items-center gap-1 text-foreground hover:text-primary">
               Live site<span className="sr-only">: {project.title}</span>
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </ExternalLink>
           ) : null}
           {github ? (
-            <ExternalLink
-              href={github}
-              className="inline-flex items-center gap-1.5 text-foreground hover:text-primary"
-            >
+            <ExternalLink href={github} className="inline-flex items-center gap-1.5 text-foreground hover:text-primary">
               <GitHubIcon className="size-4" />
               {project.links.githubLabel ?? "Code"}
               <span className="sr-only">: {project.title} on GitHub</span>
@@ -112,7 +136,7 @@ export function Projects() {
       id="projects"
       eyebrow="Work"
       title="Featured projects"
-      description="Selected work across web apps, AI and data."
+      description={projectsIntro}
     >
       {/* Quick jump to each group. */}
       <nav aria-label="Project groups" className="-mt-4 mb-10">
@@ -148,7 +172,7 @@ export function Projects() {
               </header>
               <ul
                 className={cn(
-                  "grid gap-6",
+                  "grid items-start gap-6",
                   wide ? "grid-cols-1" : "sm:grid-cols-2",
                   items.length >= 3 && "lg:grid-cols-3"
                 )}

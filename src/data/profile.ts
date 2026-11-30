@@ -26,7 +26,7 @@ export const profile: Profile = {
 export const highlights: Highlight[] = [
   { value: "100k", label: "orders in the Olist lakehouse" },
   { value: "4", label: "languages handled by the AI agent" },
-  { value: "5", label: "Docker services in production" },
+  { value: "20+", label: "websites built or contributed to" },
   { value: "98", label: "PageSpeed score on evomarket.ma" },
 ];
 

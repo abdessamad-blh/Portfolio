@@ -42,7 +42,7 @@ export type ProjectImage = {
   height: number;
 };
 
-export type ProjectCategory = "web" | "ai" | "data";
+export type ProjectCategory = "web" | "ai" | "data" | "infra";
 
 export type ProjectGroup = {
   id: ProjectCategory;

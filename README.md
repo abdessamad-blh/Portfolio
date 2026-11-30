@@ -37,13 +37,15 @@ grep -rn TODO src/data
 - `public/photo.jpg`: your photo (square, 600×600).
 - CVs (optional): add `public/cv-en.pdf` / `public/cv-fr.pdf` and uncomment `cvEn` / `cvFr` in `src/data/profile.ts`. The CV buttons stay hidden until then.
 
-### Project images
+### Change a project photo
 
-Covers are WebP at 1200×750 (16:10), with a 640px copy for phones. To add or replace one:
+**Easiest (from GitHub, no tools needed):**
 
-1. Put the screenshot in `images-src/` (any name, e.g. `n8n-automation.png`).
-2. Run `npm run images`. This writes `public/projects/n8n-automation.webp` and `-640.webp`.
-3. Point the project's `image.src` in `src/data/projects.ts` to `/projects/n8n-automation.webp`.
+1. Open `public/projects/` on GitHub → **Add file → Upload files** and upload your screenshot (PNG, JPG or WebP; landscape works best, it is shown at 16:10).
+2. Open `src/data/projects.ts`, find the project, and set `image.src` to the new file, e.g. `src: "/projects/electrosky-dashboard.png"`. Update `alt` to describe the new image.
+3. Commit to `main`. The site redeploys in about a minute.
+
+**Optimised (smaller, faster on phones):** put the screenshot in `images-src/` and run `npm run images`. It writes `public/projects/<name>.webp` (1200px) and `<name>-640.webp` (for phones). Point `image.src` to the `.webp` file. To replace an existing photo, give the screenshot the same name as the current file (e.g. `electrosky.png` → `electrosky.webp`) and you don't need to edit `projects.ts` at all.
 
 ## Deploy on GitHub Pages (free)
 

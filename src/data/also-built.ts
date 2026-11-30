@@ -16,6 +16,13 @@ export const alsoBuilt: AlsoBuiltItem[] = [
     github: "https://github.com/abdessamad-blh/Universal-SUP",
   },
   {
+    title: "Dr Chaimae Al-Idrissi",
+    description:
+      "Static website for an aesthetic medicine practice in Larache: 13 treatment pages generated from data, equipment, practice and contact pages (Next.js 15, Tailwind CSS).",
+    href: "https://drchaimae1.netlify.app",
+    github: "https://github.com/abdessamad-blh/cabinet-drchaimae",
+  },
+  {
     title: "EvoMarket Academy",
     description:
       "Mobile-first landing page for EvoMarket Academy's social media marketing training in Casablanca: programme, schedule and trainers (Next.js 14, Tailwind).",

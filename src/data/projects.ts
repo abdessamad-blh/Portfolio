@@ -17,7 +17,16 @@ export const projectGroups: ProjectGroup[] = [
     title: "Data engineering",
     description: "Pipelines and analytics on real-world datasets.",
   },
+  {
+    id: "infra",
+    title: "Infrastructure",
+    description: "Self-hosted services I run in production.",
+  },
 ];
+
+/** Shown under the Projects heading. */
+export const projectsIntro =
+  "Projects that are live today. I've built or contributed to 20+ websites; some are no longer online, so they aren't listed here.";
 
 /**
  * Featured projects, shown in this order.
@@ -139,5 +148,23 @@ export const projects: Project[] = [
       live: "https://evomarket.ma",
       github: "https://github.com/abdessamad-blh/EvoMarket-app",
     },
+  },
+  {
+    slug: "umami-analytics",
+    category: "infra",
+    title: "Self-hosted Umami analytics",
+    summary:
+      "Privacy-friendly web analytics hosted on my own VPS at analytics.evomarket.ma, tracking evomarket.ma without third-party trackers.",
+    role: "Deployed and operate it myself on the same VPS as electrosky.ma and my n8n pipelines, and wired it into the evomarket.ma Next.js app.",
+    stack: ["Umami", "Docker Compose", "Caddy", "Linux VPS", "Next.js"],
+    result:
+      "Runs as a Docker service behind a single shared Caddy reverse proxy, with no app port exposed: only 80/443 are public · client-side route tracking counts every page view in the Next.js app · visitor data stays on my server.",
+    image: {
+      src: "/projects/umami-analytics.webp",
+      alt: "Cover for the self-hosted Umami analytics project at analytics.evomarket.ma",
+      width: 1200,
+      height: 750,
+    },
+    links: { live: "https://evomarket.ma" },
   },
 ];
