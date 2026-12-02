@@ -77,7 +77,7 @@ export function Hero() {
         </div>
 
         <div className="mt-6 md:col-start-1 md:row-start-2 md:mt-0 md:self-start">
-          <h1 id="hero-heading" className="text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
+          <h1 id="hero-heading" className="text-[2.25rem] min-[390px]:text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
             {profile.name}
           </h1>
           <p className="mt-4 text-xl leading-snug font-semibold text-balance sm:text-2xl">
@@ -99,7 +99,7 @@ export function Hero() {
               <li className="flex items-start gap-2 md:hidden">
                 <Briefcase className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                 <span>
-                  Currently {current.role} at <span className="font-medium text-foreground">{current.organization}</span>
+                     {current.role} @ <span className="font-medium text-foreground">{current.organization}</span>
                 </span>
               </li>
             ) : null}
@@ -129,10 +129,10 @@ export function Hero() {
           ) : null}
 
           <ul
-            className={`${hasCv ? "mt-3" : "mt-8"} grid grid-cols-2 gap-3 sm:flex sm:flex-wrap`}
+            className={`${hasCv ? "mt-3" : "mt-7"} flex gap-3 sm:flex-wrap`}
             aria-label="Contact and profiles"
           >
-            <li className="col-span-2">
+            <li className="flex-1 sm:flex-none">
               <Button asChild size="lg" variant={hasCv ? "outline" : "default"} className="w-full sm:w-auto">
                 <a href={`mailto:${profile.email}`}>
                   <Mail aria-hidden="true" />
@@ -141,7 +141,7 @@ export function Hero() {
               </Button>
             </li>
             <li>
-              <Button asChild size="lg" variant="outline" className="w-full bg-white/80 sm:w-auto">
+             <Button asChild size="lg" variant="outline" className="w-full bg-white/80 sm:w-auto">
                 <ExternalLink href={profile.linkedin}>
                   <LinkedInIcon />
                   LinkedIn
@@ -149,17 +149,17 @@ export function Hero() {
               </Button>
             </li>
             <li>
-              <Button asChild size="lg" variant="outline" className="w-full bg-white/80 sm:w-auto">
+              <Button asChild size="lg" variant="outline" className="w-12 bg-white/80 px-0 sm:w-auto sm:px-6">
                 <ExternalLink href={profile.github}>
                   <GitHubIcon />
-                  GitHub
+                  <span className="sr-only sm:not-sr-only">GitHub</span>
                 </ExternalLink>
               </Button>
             </li>
           </ul>
 
           {profile.coreStack.length > 0 ? (
-            <div className="mt-8 border-t border-border/70 pt-5">
+            <div className="mt-8 hidden border-t border-border/70 pt-5 md:block">
               <p id="core-stack" className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Core stack
               </p>
