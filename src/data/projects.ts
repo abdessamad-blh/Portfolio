@@ -45,7 +45,8 @@ export const projects: Project[] = [
     result:
       "5 Docker services in production · 15+ table schema · real-time order alerts · stock and supplier tracking · RBAC, 2FA, rate limiting and activity log.",
     image: {
-      src: "/projects/electrosky.webp",
+      // src: "/projects/electrosky.webp",
+      src: "/projects/electrosky-hero1.jpg",
       alt: "Electro Sky storefront homepage showing a TV promotion banner and product categories",
       width: 1200,
       height: 750,
@@ -87,7 +88,8 @@ export const projects: Project[] = [
     result:
       "9 bronze → 7 silver → 3 gold Delta tables with data-quality checks · found late deliveries average a 2.57 review score vs 4.29 on time.",
     image: {
-      src: "/projects/olist-lakehouse.webp",
+      // src: "/projects/olist-lakehouse.webp",
+      src: "/projects/olist_lakehouse_pipeline.png",
       alt: "Databricks job run of the Olist lakehouse pipeline showing successful bronze, silver and gold tasks",
       width: 1200,
       height: 750,
@@ -160,7 +162,8 @@ export const projects: Project[] = [
     result:
       "Runs as a Docker service behind a single shared Caddy reverse proxy, with no app port exposed: only 80/443 are public · client-side route tracking counts every page view in the Next.js app · visitor data stays on my server.",
     image: {
-      src: "/projects/umami-analytics.webp",
+      // src: "/projects/umami-analytics.webp",
+      src: "/projects/umami-evomarket.png",
       alt: "Cover for the self-hosted Umami analytics project at analytics.evomarket.ma",
       width: 1200,
       height: 750,
