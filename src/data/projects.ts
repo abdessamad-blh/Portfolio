@@ -141,7 +141,8 @@ export const projects: Project[] = [
     // TODO: add the mobile PageSpeed score.
     result: "PageSpeed (desktop): 98 performance, 92 SEO, 96 accessibility · LCP 0.9 s, CLS 0.",
     image: {
-      src: "/projects/evomarket.webp",
+      // src: "/projects/evomarket.webp",
+      src: "/projects/evomarket-screenshot.png",
       alt: "EvoMarket logo on a dark blue background",
       width: 1200,
       height: 750,
