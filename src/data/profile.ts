@@ -5,7 +5,7 @@ export const profile: Profile = {
   title: "Full-stack engineer — web apps, AI agents & data pipelines",
   location: "Rabat, Morocco · open to remote & on-site",
   intro:
-    "Full-stack engineer based in Rabat, building production web apps, AI agents and data pipelines end to end. I design, build, deploy and maintain what I ship, from the database to the server.",
+    "I design, build, deploy and maintain what I ship, from the database to the server.",
   photo: "/photo.jpg",
   photoAlt: "Portrait of Abdessamad Belahcen",
   email: "belahcenabdessamad@gmail.com",
