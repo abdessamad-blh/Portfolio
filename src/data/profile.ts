@@ -24,10 +24,12 @@ export const profile: Profile = {
  * Keep it to 4 items (2×2 on phones, one row on desktop).
  */
 export const highlights: Highlight[] = [
-  { value: "100k", label: "orders in the Olist lakehouse" },
-  { value: "4", label: "languages handled by the AI agent" },
+  // { value: "100k", label: "orders in the Olist lakehouse" },
+  // { value: "4", label: "languages handled by the AI agent" },
+  // { value: "20+", label: "websites built or contributed to" },
+  // { value: "98", label: "PageSpeed score on evomarket.ma" },
+  { value: "23 months", label: "of experiences, work and internships" },
   { value: "20+", label: "websites built or contributed to" },
-  { value: "98", label: "PageSpeed score on evomarket.ma" },
 ];
 
 /** Contact section copy. */
