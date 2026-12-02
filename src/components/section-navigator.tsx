@@ -90,7 +90,7 @@ export function SectionNavigator() {
   return (
     <div
       className={cn(
-        "fixed top-4 right-4 z-40 transition-[opacity,transform] duration-200 sm:top-6 sm:right-6",
+        "fixed bottom-4 right-4 z-40 transition-[opacity,transform] duration-200 md:top-6 md:right-6 md:bottom-auto",
         hidden && "pointer-events-none -translate-y-2 opacity-0"
       )}
       aria-hidden={hidden || undefined}
