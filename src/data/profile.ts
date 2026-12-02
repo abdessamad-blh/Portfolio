@@ -28,8 +28,10 @@ export const highlights: Highlight[] = [
   // { value: "4", label: "languages handled by the AI agent" },
   // { value: "20+", label: "websites built or contributed to" },
   // { value: "98", label: "PageSpeed score on evomarket.ma" },
-  { value: "23 months", label: "of experiences, work and internships" },
-  { value: "20+", label: "websites built or contributed to" },
+  { value: "23+", label: "months of experience (work + internships)" },
+  { value: "20+", label: "projects built or contributed to" },
+  { value: "100%", label: "of electrosky.ma built solo, database to deployment" },
+  { value: "3", label: "live services on my own VPS (electrosky.ma, n8n, Umami)" },
 ];
 
 /** Contact section copy. */
